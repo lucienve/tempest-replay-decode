@@ -32,6 +32,10 @@ resource "google_cloud_run_v2_service" "app" {
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = false
 
+  scaling {
+    max_instance_count = 3
+  }
+
   template {
     service_account = google_service_account.app.email
 
@@ -52,6 +56,7 @@ resource "google_cloud_run_v2_service" "app" {
           cpu    = "1"
           memory = "512Mi"
         }
+        cpu_idle = true
       }
 
       startup_probe {
