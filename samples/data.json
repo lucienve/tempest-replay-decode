@@ -1,0 +1,261 @@
+{
+  "year": 2026,
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-11-30"
+  },
+  "station": {
+    "name": null,
+    "location": {
+      "place": "Dingmans Ferry, PA",
+      "metro": null
+    },
+    "online_since": "2022-01-21"
+  },
+  "units": {
+    "temp": "f",
+    "precip": "in",
+    "sunshine": "kWh/m2"
+  },
+  "definitions": {
+    "hot_day": {
+      "high_at_or_above": 90
+    },
+    "very_hot_day": {
+      "high_at_or_above": 100
+    },
+    "ice_day": {
+      "high_below": 32
+    },
+    "freeze_night": {
+      "low_at_or_below": 32
+    },
+    "frigid_night": {
+      "low_at_or_below": 10
+    },
+    "thunder_day": {
+      "strikes_at_or_above": 5
+    }
+  },
+  "cards": {
+    "cover": {
+      "enabled": true,
+      "sections": {
+        "observations": {
+          "count": 466743,
+          "days_reporting": 334
+        }
+      }
+    },
+    "temperature": {
+      "enabled": true,
+      "sections": {
+        "extremes": {
+          "hottest": {
+            "value": 95,
+            "date": "2026-07-02"
+          },
+          "coldest": {
+            "value": -10,
+            "date": "2026-01-21",
+            "at_sensor_floor": false
+          },
+          "year_range": 105
+        },
+        "spectrum": {
+          "frigid_nights": 27,
+          "ice_days": 33,
+          "freeze_nights": 95,
+          "hot_days": 5,
+          "very_hot_days": 0
+        },
+        "hot_streak": {
+          "days": 3,
+          "start": "2026-07-01",
+          "end": "2026-07-03",
+          "still_counting": false
+        },
+        "sharpest_cooldown": {
+          "drop": 28,
+          "date": "2026-04-02",
+          "high_day_before": 71,
+          "high": 43
+        },
+        "biggest_swing": {
+          "swing": 42,
+          "date": "2026-03-10",
+          "low": 35,
+          "high": 77
+        },
+        "monthly": [
+          {
+            "month": "2026-01",
+            "avg_high": 30,
+            "avg_low": 12,
+            "avg": 21,
+            "days": 31
+          },
+          {
+            "month": "2026-02",
+            "avg_high": 34,
+            "avg_low": 14,
+            "avg": 24,
+            "days": 28
+          },
+          {
+            "month": "2026-03",
+            "avg_high": 51,
+            "avg_low": 28,
+            "avg": 39,
+            "days": 31
+          },
+          {
+            "month": "2026-04",
+            "avg_high": 61,
+            "avg_low": 38,
+            "avg": 50,
+            "days": 30
+          },
+          {
+            "month": "2026-05",
+            "avg_high": 67,
+            "avg_low": 46,
+            "avg": 57,
+            "days": 31
+          },
+          {
+            "month": "2026-06",
+            "avg_high": 77,
+            "avg_low": 56,
+            "avg": 66,
+            "days": 29
+          },
+          {
+            "month": "2026-07",
+            "avg_high": 81,
+            "avg_low": 61,
+            "avg": 70,
+            "days": 31
+          },
+          {
+            "month": "2026-08",
+            "avg_high": 81,
+            "avg_low": 59,
+            "avg": 68,
+            "days": 31
+          },
+          {
+            "month": "2026-09",
+            "avg_high": 72,
+            "avg_low": 55,
+            "avg": 63,
+            "days": 30
+          },
+          {
+            "month": "2026-10",
+            "avg_high": 66,
+            "avg_low": 43,
+            "avg": 54,
+            "days": 30
+          },
+          {
+            "month": "2026-11",
+            "avg_high": 56,
+            "avg_low": 38,
+            "avg": 46,
+            "days": 28
+          }
+        ],
+        "freeze_streak": {
+          "days": 63,
+          "start": "2026-01-01",
+          "end": "2026-03-04",
+          "still_counting": false
+        },
+        "most_common_high": {
+          "bin_start": 70,
+          "bin_width": 10,
+          "days": 85
+        },
+        "most_common_low": {
+          "bin_start": 50,
+          "bin_width": 10,
+          "nights": 81
+        }
+      }
+    },
+    "temperature_standout": {
+      "enabled": true,
+      "sections": {
+        "highlight": {
+          "metric": "freeze_nights",
+          "value": 95,
+          "top_pct": 10,
+          "compared_with": "Pennsylvania",
+          "scope": "region",
+          "value_differs_from_ranked": false
+        }
+      }
+    },
+    "rain": {
+      "enabled": true,
+      "sections": {
+        "rain_days": {
+          "days": 115
+        },
+        "total": {
+          "value": 39.56
+        },
+        "wettest_day": {
+          "value": 2.22,
+          "date": "2026-07-06"
+        },
+        "rainiest_month": {
+          "month": "2026-07",
+          "value": 9.71
+        }
+      }
+    },
+    "rain_standout": null,
+    "lightning": {
+      "enabled": true,
+      "sections": {
+        "strikes": {
+          "count": 13643
+        },
+        "thunder_days": {
+          "days": 35
+        },
+        "busiest_day": {
+          "strikes": 4154,
+          "date": "2026-07-03"
+        }
+      }
+    },
+    "growing_season": {
+      "enabled": true,
+      "sections": {
+        "last_spring_freeze": {
+          "date": "2026-04-21"
+        },
+        "first_fall_freeze": {
+          "date": "2026-10-18"
+        },
+        "frost_free_days": {
+          "days": 179,
+          "still_counting": false,
+          "from_jan1": false,
+          "approximate": false
+        }
+      }
+    },
+    "sun": {
+      "enabled": true,
+      "sections": {
+        "total_sunshine": {
+          "value": 900
+        }
+      }
+    }
+  }
+}
