@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tempest Weather Replay Decoder</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link visually-hidden">
+      Skip to main content
+    </a>
+
+    <header class="page-header">
+      <div class="container">
+        <h1>Tempest Weather Replay Decoder</h1>
+        <p class="subtitle">
+          Paste your 2026 Tempest Replay URL to preview your station summary
+          and download a ZIP archive containing decoded JSON and tidy CSV files.
+        </p>
+      </div>
+    </header>
+
+    <main id="main-content" class="container" tabindex="-1">
+      <section class="panel" aria-labelledby="lookup-heading">
+        <h2 id="lookup-heading">1. Paste Your Replay URL</h2>
+        <form id="replay-form" novalidate>
+          <div class="field">
+            <label for="replay-url">
+              Tempest Replay URL
+              <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="replay-url"
+              name="url"
+              type="url"
+              required
+              autocomplete="url"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="go"
+              placeholder="https://replay.tempestwx.com/2026/r/..."
+              aria-describedby="url-help"
+              aria-invalid="false"
+              data-error="url-error"
+            >
+            <p id="url-help" class="hint">
+              Copy this link from your Tempest Replay email, the Tempest mobile
+              app, or the Replay banner on your tempestwx.com station page.
+              Station page URLs (<code>tempestwx.com/station/...</code>) do not
+              expose Replay links publicly.
+            </p>
+            <p id="url-error" class="field-error" hidden>
+              Please enter a valid URL starting with
+              https://replay.tempestwx.com/.
+            </p>
+          </div>
+
+          <div class="actions">
+            <button id="preview-btn" type="submit" class="btn btn-primary">
+              Preview Station Data
+            </button>
+          </div>
+        </form>
+
+        <div
+          id="status-banner"
+          class="status-banner"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+      </section>
+
+      <section
+        id="preview-section"
+        class="panel"
+        aria-labelledby="confirm-heading"
+        hidden
+      >
+        <div class="confirm-header">
+          <div>
+            <h2 id="confirm-heading" tabindex="-1">
+              2. Confirm Station &amp; Download
+            </h2>
+            <p id="station-title" class="station-title"></p>
+            <p id="station-name-note" class="hint" hidden></p>
+          </div>
+          <button id="download-btn" type="button" class="btn btn-accent">
+            Download ZIP (JSON + CSVs)
+          </button>
+        </div>
+
+        <dl id="station-meta" class="meta-grid"></dl>
+
+        <div id="monthly-block" class="table-block" hidden>
+          <h3 id="monthly-heading">Monthly Temperatures</h3>
+          <div
+            tabindex="0"
+            role="region"
+            aria-labelledby="monthly-heading"
+            class="table-wrapper"
+          >
+            <table id="monthly-table" class="data-table monthly-table">
+              <caption>Monthly average high, low, and mean temperatures</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Month</th>
+                  <th scope="col">Avg High</th>
+                  <th scope="col">Avg Low</th>
+                  <th scope="col">Avg</th>
+                  <th scope="col">Days</th>
+                  <th scope="col">Unit</th>
+                </tr>
+              </thead>
+              <tbody id="monthly-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <h3 id="summary-heading">Summary Metrics</h3>
+          <div
+            tabindex="0"
+            role="region"
+            aria-labelledby="summary-heading"
+            class="table-wrapper"
+          >
+            <table id="summary-table" class="data-table summary-table">
+              <caption>Decoded Tempest Replay summary metrics</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Section</th>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Unit</th>
+                  <th scope="col">Start</th>
+                  <th scope="col">End</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody id="summary-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="container">
+        <p>
+          Stateless decoder: URLs and station data are never stored or logged.
+          All units match the original Tempest Replay payload.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

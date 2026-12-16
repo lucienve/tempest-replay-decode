@@ -1,0 +1,13 @@
+.git/
+.venv/
+tests/
+docs/
+samples/
+terraform/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pre-commit-config.yaml
+README.md

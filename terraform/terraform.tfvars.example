@@ -1,0 +1,4 @@
+project_id      = "tempest-replay-decode"
+region          = "us-east1"
+service_name    = "tempest-replay-decode"
+container_image = "us-east1-docker.pkg.dev/tempest-replay-decode/tempest-replay-decode/tempest-replay-decode:v1"
