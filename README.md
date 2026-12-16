@@ -1,110 +1,52 @@
 # Tempest Weather Replay Decoder
 
-A stateless web application that lets Tempest weather station owners paste
-their 2026 Tempest Replay URL (`https://replay.tempestwx.com/2026/r/...`),
-preview and confirm their station details in the browser, and download a ZIP
-archive containing:
+Export your **2026 Tempest Weather Replay** summary as clean CSV and JSON
+files ready for Excel, Google Sheets, or personal archiving.
 
-- `replay.json`: Pretty-printed lossless decoded JSON payload.
-- `summary.csv`: Tall/tidy table (`section, metric, value, unit, date_start,
-  date_end, notes`) of station metadata, threshold definitions, and summary
-  cards.
-- `monthly_temperature.csv`: Monthly temperature averages (`month, avg_high,
-  avg_low, avg, days, unit`) when present.
+**Live Web App:** https://tempest-replay-decode-kifqhcigqq-ue.a.run.app
 
-Units are preserved exactly as provided by Tempest (`°F`/`in` or `°C`/`mm`,
-`kWh/m²`).
+## How to Use
 
-## Local Development
+1. **Find your 2026 Tempest Replay link** (`https://replay.tempestwx.com/2026/r/...`):
+   - Open your Tempest Replay email, tap Replay in the Tempest mobile app, or
+     click the Replay banner on your `tempestwx.com` station page and copy the
+     URL from your browser's address bar.
+   - *Note:* Standard station page URLs (`https://tempestwx.com/station/...`)
+     do not expose your Replay link publicly, so be sure to copy the
+     `replay.tempestwx.com` link itself.
+2. **Preview your station data:**
+   - Paste your Replay URL into the web app and click **Preview Station Data**.
+3. **Confirm and download:**
+   - Verify your station name/location, reporting period, and units in the
+     on-screen preview. (Tempest often omits custom station names on public
+     Replay pages and displays your town/city instead.)
+   - Click **Download ZIP (JSON + CSVs)** to save your archive.
 
-Install dependencies with [uv](https://docs.astral.sh/uv/):
+## What You Get
 
-```bash
-uv sync
-```
+Each downloaded ZIP (`tempest-replay-2026-<station>.zip`) contains:
 
-Run the development server:
+- `summary.csv`: A tidy, spreadsheet-friendly table (`section, metric, value,
+  unit, date_start, date_end, notes`) covering station details, weather
+  thresholds, temperature extremes and streaks, rainfall, lightning, growing
+  season freeze dates, and sunshine totals.
+- `monthly_temperature.csv`: Monthly average high, low, and mean temperatures
+  for January through November (included whenever monthly data is present).
+- `replay.json`: The complete, pretty-printed raw JSON payload extracted from
+  your Replay page.
 
-```bash
-uv run flask --app tempest_replay.app:create_app run --debug
-```
+All numbers keep the exact units provided by your Tempest Replay (`°F`/`in` or
+`°C`/`mm`, `kWh/m²`).
 
-Or run under Gunicorn:
+## Privacy
 
-```bash
-uv run gunicorn --bind 127.0.0.1:8080 --workers 1 --threads 8 \
-  'tempest_replay.app:create_app()'
-```
+This tool is completely stateless. Your Replay URL and weather summary are
+fetched on demand to build your preview or ZIP download and are never stored,
+cached, or logged by the application.
 
-Sample fixtures from a real station are stored in [samples/](./samples/).
+## Self-Hosting & Development
 
-## Verification
-
-Run the full verification suite:
-
-```bash
-uv run pre-commit run --all-files
-uv run pytest
-uv run ruff check .
-uv run ruff format --check .
-uv run pylint tempest_replay tests
-uv run mypy tempest_replay tests
-uv run pyright tempest_replay tests
-terraform fmt -check -diff -recursive
-terraform -chdir=terraform validate
-```
-
-## Deployment (Google Cloud Run + Terraform)
-
-Infrastructure is defined in [terraform/](./terraform/) using project
-`tempest-replay-decode`, region `us-east1`, and remote GCS state in
-`tempest-replay-decode-terraform-state`.
-
-1. Copy the example variables file:
-
-   ```bash
-   cp terraform/terraform.tfvars.example terraform/terraform.tfvars
-   ```
-
-2. Initialize Terraform with the GCS backend:
-
-   ```bash
-   terraform -chdir=terraform init -reconfigure
-   ```
-
-3. Enable required APIs and create the Artifact Registry repository first:
-
-   ```bash
-   terraform -chdir=terraform apply \
-     -target=google_project_service.apis \
-     -target=google_artifact_registry_repository.app
-   ```
-
-4. Build and push the container image using local Docker:
-
-   ```bash
-   gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
-   docker build -t \
-     us-east1-docker.pkg.dev/tempest-replay-decode/tempest-replay-decode/tempest-replay-decode:v1 \
-     .
-   docker push \
-     us-east1-docker.pkg.dev/tempest-replay-decode/tempest-replay-decode/tempest-replay-decode:v1
-   ```
-
-5. Deploy the Cloud Run service and public invoker IAM binding:
-
-   ```bash
-   terraform -chdir=terraform apply
-   ```
-
-## Teardown
-
-When retiring the temporary service, destroy the Terraform-managed resources:
-
-```bash
-terraform -chdir=terraform destroy
-```
-
-Because `tempest-replay-decode` is a dedicated project, deleting the GCP project
-afterwards also cleans up the external GCS state bucket and Cloud Logging
-records.
+Want to run the decoder locally or deploy your own copy to Google Cloud Run?
+See [INSTALL.md](./INSTALL.md) for setup, testing, Terraform deployment, and
+teardown instructions. Sample station fixtures are in [samples/](./samples/),
+and the project is licensed under [LICENSE](./LICENSE).

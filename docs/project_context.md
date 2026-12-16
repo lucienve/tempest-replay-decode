@@ -34,15 +34,24 @@ after previewing and confirming the station details in the browser.
   rendering, and `nosniff`/`no-referrer` response headers.
 - **Infrastructure:** Google Cloud Run (`us-east1`, project
   `tempest-replay-decode`) managed via [terraform/](../terraform/) with remote
-  GCS state (`tempest-replay-decode-terraform-state`), dedicated zero-role
-  runtime service account, local Docker builds, and `deletion_protection =
-  false` for clean teardown.
+  GCS state (`tempest-replay-decode-terraform-state`), `hashicorp/google`
+  `~> 7.0` (`v7.46.2`), dedicated zero-role runtime service account, local
+  Docker builds, service- and revision-level `max_instance_count = 3`,
+  `min_instance_count = 0`, `cpu_idle = true`, and `deletion_protection = false`
+  for clean teardown.
+- **Documentation split:** End-user usage lives in [README.md](../README.md),
+  and developer/deployment instructions (including the one-time
+  `cloudresourcemanager.googleapis.com` bootstrap prerequisite) live in
+  [INSTALL.md](../INSTALL.md).
 
 ## Implementation Status
 
-- **Phase 1 (Complete locally):** Implemented [tempest_replay/](../tempest_replay/),
+- **Phase 1 (Complete):** Implemented [tempest_replay/](../tempest_replay/),
   [tests/](../tests/), [Dockerfile](../Dockerfile), and
   [terraform/](../terraform/), verified with the full lint, type-check, test,
   and Terraform validation suite.
-- **Phase 2 (Pending):** Initialize GCS backend, build/push container image via
-  local Docker, and apply Terraform configuration to deploy to Cloud Run.
+- **Phase 2 (Complete):** Built and pushed `:v1` container image via local
+  Docker, applied Terraform configuration to deploy Cloud Run
+  (`https://tempest-replay-decode-kifqhcigqq-ue.a.run.app`), verified live
+  endpoints end-to-end, and applied `max_instance_count = 3` and
+  `cpu_idle = true`.
