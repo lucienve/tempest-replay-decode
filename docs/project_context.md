@@ -39,6 +39,9 @@ after previewing and confirming the station details in the browser.
   Docker builds, service- and revision-level `max_instance_count = 3`,
   `min_instance_count = 0`, `cpu_idle = true`, and `deletion_protection = false`
   for clean teardown.
+- **Dependency updates:** [.github/dependabot.yml](../.github/dependabot.yml)
+  monitors [terraform/](../terraform/) weekly for Terraform provider updates,
+  using the `chore(terraform)` commit-message prefix.
 - **Documentation split:** End-user usage lives in [README.md](../README.md),
   and developer/deployment instructions (including the one-time
   `cloudresourcemanager.googleapis.com` bootstrap prerequisite) live in
